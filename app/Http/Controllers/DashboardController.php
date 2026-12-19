@@ -13,4 +13,13 @@ class DashboardController extends Controller
     public function instructors() {
         return view('instructors');
     }
+
+    public function login() {
+        return view('login');
+    }
+
+    public function register() {
+        return view('register');
+    }
+
 }

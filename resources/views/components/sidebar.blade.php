@@ -47,6 +47,10 @@
                 <a href="#">Enrollments</a>
             </li>
 
+            <li>
+                <a href="{{ route('register.store')}}" @class(['bg-black text-white' => request()->routeIs('register')])>Register</a>
+            </li>
+
         </ul>
     </nav>
 

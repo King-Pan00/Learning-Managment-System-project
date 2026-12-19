@@ -27,23 +27,23 @@
               <div class="card-body gap-0">
                 <p class="text-sm text-base-content/60">Instructor </p>
                 <div class="mt-2 flex items-end justify-between">
-                  <p class="text-3xl font-semibold">342</p>
+                  <p class="text-3xl font-semibold">29</p>
                   <span class="badge badge-soft badge-info badge-sm">+8%</span>
                 </div>
               </div>
             </article>
             <article class="card card-border bg-base-100">
               <div class="card-body gap-0">
-                <p class="text-sm text-base-content/60">Revenue</p>
+                <p class="text-sm text-base-content/60">Courses</p>
                 <div class="mt-2 flex items-end justify-between">
-                  <p class="text-3xl font-semibold">$12.4k</p>
+                  <p class="text-3xl font-semibold">200</p>
                   <span class="badge badge-soft badge-success badge-sm">+16%</span>
                 </div>
               </div>
             </article>
             <article class="card card-border bg-base-100">
               <div class="card-body gap-0">
-                <p class="text-sm text-base-content/60">Pending</p>
+                <p class="text-sm text-base-content/60">Lessons</p>
                 <div class="mt-2 flex items-end justify-between">
                   <p class="text-3xl font-semibold">24</p>
                   <span class="badge badge-soft badge-warning badge-sm">Review</span>
