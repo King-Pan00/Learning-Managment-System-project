@@ -16,7 +16,11 @@ Route::get('/dashboard', function () {
 Route::get('/dashboard/students', [DashboardController::class, 'students'])->name('students');
 Route::get('/dashboard/instructors', [DashboardController::class, 'instructors'])->name('instructors');
 
-// AuthController routes
+// login
 Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'signIn'])->name('login.signIn');
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+//register
 Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/register', [AuthController::class, 'store'])->name('register.store');

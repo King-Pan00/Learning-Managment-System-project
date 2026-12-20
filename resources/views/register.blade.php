@@ -26,6 +26,7 @@
                 <label for="email" class="label mb-2">Email address</label>
                 <br>
                 <input
+                  value="{{ old('email') }}"
                   id="email"
                   name="email"
                   type="email"
@@ -58,7 +59,7 @@
               <div>
                   <label for="role" class="block text-sm font-medium">Role</label>
                   
-                  <select name="role" id="role" class="w-50 h-10">
+                  <select name="role" id="role" class="w-50  rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-sm text-gray-900">
                      <option value="admin">Admin</option>
                      <option value="instructor">Instructor</option>
                      <option value="student">Student</option>

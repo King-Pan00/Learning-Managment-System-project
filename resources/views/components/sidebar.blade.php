@@ -55,7 +55,75 @@
     </nav>
 
     <div class="border-t border-base-300 p-4">
-        <div class="text-sm font-medium">Admin User</div>
-        <div class="text-xs text-base-content/60">admin@example.com</div>
-    </div>
+        <!-- Account dropdown: native details handles opening and closing. -->
+        <details class="dropdown dropdown-top w-full" data-account-menu>
+          <summary class="btn btn-ghost h-auto w-full justify-start gap-3 p-2 text-left">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-base-200 text-xs font-semibold"
+              aria-hidden="true"
+            >
+              AD
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-xs font-normal text-base-content/60">
+                admin@example.com
+              </span>
+            </span>
+            <svg
+              class="size-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m8 9 4-4 4 4M8 15l4 4 4-4" />
+            </svg>
+          </summary>
+          <ul
+            class="dropdown-content menu z-10 mb-2 w-full rounded-box border border-base-300 bg-base-100 p-2 shadow-lg"
+            aria-label="Account actions"
+          >
+            <!-- Edit profile opens the profile page; Log out opens the login page. -->
+            <li>
+              <a href="profile.html">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z" />
+                  <path d="m13.5 6.5 4 4" />
+                </svg>
+                Edit profile
+              </a>
+            </li>
+            <li>
+              <a href="login.html" class="text-error">
+                <svg
+                  class="size-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
+                </svg>
+                Log out
+              </a>
+            </li>
+          </ul>
+        </details>
+      </div>
 </aside>

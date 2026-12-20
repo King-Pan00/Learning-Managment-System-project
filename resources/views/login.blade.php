@@ -21,9 +21,9 @@
           <span
             class="flex size-10 items-center justify-center rounded-xl bg-neutral text-base font-bold text-neutral-content"
           >
-            DS
+            LMS
           </span>
-          <span class="text-xl">DashSeed</span>
+          <span class="text-xl">Learning Management System</span>
         </a>
 
         <section class="card card-border bg-base-100 shadow-sm" aria-labelledby="loginHeading">
@@ -34,10 +34,12 @@
             </div>
 
             <!-- Connect this form to your PHP or Laravel login route. -->
-            <form method="post" class="space-y-5">
+            <form action="{{ route('login.signIn') }}" method="POST" class="space-y-5">
+              @csrf
               <div>
                 <label for="email" class="label mb-2">Email address</label>
                 <input
+                  value="{{ old('email') }}"
                   id="email"
                   name="email"
                   type="email"
