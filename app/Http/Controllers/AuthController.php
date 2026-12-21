@@ -28,30 +28,56 @@ class AuthController extends Controller
 
         ]);
 
-           User::create([
+          $user =  User::create([
             'name' => $validate['name'],
             'email' => $validate['email'],
             'password' => Hash::make($validate['password']),
             'role' => $validate['role'],
         ]);
 
+        
         return redirect()->back()->with('success', 'User Create successful');
         
-     }
+     } 
 
-     public function signIn(Request $request) {
-           if (!Auth::attempt($request->only('email', 'password'))) {
-                return back()->withErrors(['email' => 'wrong email or password']);
-           }
+       public function signIn(Request $request) {
+         $signIn = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
-           $request->session()->regenerate();
 
-           return match(Auth::user()->role) {
-            'admin' => redirect()->route('dashboard'),
-            'instructors' => redirect()->route('instructors'),
-            'student' => redirect()->route('students'),
-           };
-     }
+        if(Auth::attempt($signIn)) {
+            $request->session()->regenerate();
+
+            return match(Auth::user()->role) {
+               'admin' => redirect()->route('dashboard'),
+               'instructor' => redirect()->route('instructors'),
+               'student' => redirect()->route('students'),
+
+            };
+        }
+       }
+
+        public function logout(Request $request) {
+             Auth::logout();
+            
+             $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+             return redirect()->route('login');
+
+           
+        
+
+        }
+        
+
+     
+
+     
+
 
      
 }
+

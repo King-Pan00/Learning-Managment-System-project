@@ -106,22 +106,14 @@
                 Edit profile
               </a>
             </li>
-            <li>
-              <a href="login.html" class="text-error">
-                <svg
-                  class="size-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 4H5v16h4M13 8l4 4-4 4M9 12h12" />
-                </svg>
-                Log out
-              </a>
+          <li class="w-full">
+               <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+
+                    <button type="submit">
+                        Logout
+                    </button>
+                </form>
             </li>
           </ul>
         </details>

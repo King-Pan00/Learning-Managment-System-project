@@ -5,6 +5,32 @@
 @section('content');
 
   <div class="ml-70  h-full">
+          @if (session('success'))
+              <div id="success-alert" class="mb-4 flex items-center justify-between rounded-lg border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-xs transition-opacity duration-500" role="alert">
+                  <div class="flex items-center gap-2.5">
+                      <svg class="h-5 w-5 shrink-0 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span class="font-medium">{{ session('success') }}</span>
+                  </div>
+
+                  <button type="button" onclick="document.getElementById('success-alert').remove()" class="ml-4 rounded-md p-1 text-green-600 hover:bg-green-100 hover:text-green-900">
+                      ✕
+                  </button>
+              </div>
+
+              <script>
+                  setTimeout(() => {
+                      const alert = document.getElementById('success-alert');
+                      if (alert) {
+                          alert.classList.add('opacity-0'); // Smooth fade-out
+                          setTimeout(() => alert.remove(), 500); // Remove from page after fade
+                      }
+                  }, 30000); // 30000 milliseconds = 30 seconds
+              </script>
+          @endif
+
+
 
             <!-- Connect this form to your PHP or Laravel registration route. -->
             <form action="{{ route('register.store')}}" method="post" class="space-y-5">
