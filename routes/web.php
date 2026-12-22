@@ -2,25 +2,46 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InstructorController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+  
+Route::middleware('auth', 'role:student')->group(function() {
 
-// Dashboard routes
-Route::get('/dashboard', function () {
-    return view('admin-dashboard');
-})->name('dashboard');
+ Route::get('/student-dashboard', function () {
+    return view('student-dashboard');
+ });
+}); 
 
-Route::get('/dashboard/students', [DashboardController::class, 'students'])->name('students');
-Route::get('/dashboard/instructors', [DashboardController::class, 'instructors'])->name('instructors');
+
 
 // login
 Route::get('/login', [AuthController::class, 'login'])->name('login');
 Route::post('/login', [AuthController::class, 'signIn'])->name('login.signIn');
-Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
-//register
+//logout
+Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+
+// admin routs
+Route::middleware(['auth', 'role:admin'])->group(function() {
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+Route::get('/dashboard/students', [DashboardController::class, 'students'])->name('students');
+Route::get('/dashboard/instructors', [DashboardController::class, 'instructors'])->name('instructors');
+
+
 Route::get('/register', [AuthController::class, 'register'])->name('register');
 Route::post('/register', [AuthController::class, 'store'])->name('register.store');
+
+});
+
+//teacher rout
+
+Route::middleware(['auth', 'role:instructor'])->group(function() {
+
+Route::get('/teacher/dashboard', [InstructorController::class, 'teacherdashboard'])->name('teacher-dashboard');
+
+});
+

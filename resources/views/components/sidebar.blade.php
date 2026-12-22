@@ -65,9 +65,9 @@
               AD
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate text-sm font-medium">Admin User</span>
+              <span class="block truncate text-sm font-medium">{{ Auth::user()->name }}</span>
               <span class="block truncate text-xs font-normal text-base-content/60">
-                admin@example.com
+               {{ Auth::user()->email }}
               </span>
             </span>
             <svg

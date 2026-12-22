@@ -64,6 +64,8 @@
                   placeholder="Enter your password"
                   required
                 />
+
+              
               </div>
 
               <label class="label w-fit cursor-pointer gap-3">

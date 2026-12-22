@@ -52,13 +52,14 @@ class AuthController extends Controller
 
             return match(Auth::user()->role) {
                'admin' => redirect()->route('dashboard'),
-               'instructor' => redirect()->route('instructors'),
+               'instructor' => redirect()->route('teacher-dashboard'),
                'student' => redirect()->route('students'),
 
             };
         }
        }
 
+       //logout
         public function logout(Request $request) {
              Auth::logout();
             
@@ -67,17 +68,9 @@ class AuthController extends Controller
 
              return redirect()->route('login');
 
-           
-        
-
         }
-        
 
-     
-
-     
-
-
-     
 }
+
+    
 
