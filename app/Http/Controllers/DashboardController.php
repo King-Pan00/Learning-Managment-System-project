@@ -24,12 +24,12 @@ class DashboardController extends Controller
     return view('admin-dashboard');
   }
 
-    public function students() {
-        return view('students');
+    public function users() {
+        return view('users');
     }
 
-    public function instructors() {
-        return view('instructors');
+    public function progress() {
+        return view('progress');
     }
 
     public function login() {
@@ -39,8 +39,10 @@ class DashboardController extends Controller
     public function register() {
         return view('register');
     }
-   
-    public function  teacherdashboard() {
-        return view('teacher.teacher-dashboard');
+
+    public function course() {
+        return view('course');
     }
+   
+ 
 }

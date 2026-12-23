@@ -23,13 +23,13 @@ Route::post('/login', [AuthController::class, 'signIn'])->name('login.signIn');
 Route::post('logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 
-// admin routs
+/////////////// admin routs
 Route::middleware(['auth', 'role:admin'])->group(function() {
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
-Route::get('/dashboard/students', [DashboardController::class, 'students'])->name('students');
-Route::get('/dashboard/instructors', [DashboardController::class, 'instructors'])->name('instructors');
+Route::get('/dashboard/users', [DashboardController::class, 'users'])->name('users');
+Route::get('/dashboard/progress', [DashboardController::class, 'progress'])->name('progress');
+Route::get('/dashboard/course', [DashboardController::class, 'course'])->name('course');
 
 
 Route::get('/register', [AuthController::class, 'register'])->name('register');
@@ -37,7 +37,7 @@ Route::post('/register', [AuthController::class, 'store'])->name('register.store
 
 });
 
-//teacher rout
+//////////teacher rout
 
 Route::middleware(['auth', 'role:instructor'])->group(function() {
 

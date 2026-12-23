@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -10,12 +9,10 @@
     <link rel="stylesheet" href="{{ asset('assets/css/daisyui-5.css') }}">
 
     <script src="{{ asset('assets/js/tailwindcss-4.js') }}"></script>
-
     <title>@yield('title', 'LMS Dashboard')</title>
 </head>
 
 <body class="bg-base-200 font-sans text-base-content antialiased">
-
 
     @include('components.sidebar')
 

@@ -5,7 +5,7 @@
 @section('content')
 
      <div class="ml-70  h-full">
-          <div>hello world</div>
+          <div>hello This is form emrollemt dashboard</div>
      </div>  
 
 

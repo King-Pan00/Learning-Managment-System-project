@@ -1,6 +1,6 @@
 @extends('layouts.app');
 
-@section('title','students');
+@section('title','Instructors');
 
 @section('content')
 

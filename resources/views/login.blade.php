@@ -37,6 +37,11 @@
             <form action="{{ route('login.signIn') }}" method="POST" class="space-y-5">
               @csrf
               <div>
+                @error('email')
+                     <div class="alert alert-error text-sm mb-4">
+                       <span>{{ $message}}</span>
+                     </div>
+                @enderror
                 <label for="email" class="label mb-2">Email address</label>
                 <input
                   value="{{ old('email') }}"

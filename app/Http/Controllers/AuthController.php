@@ -19,6 +19,8 @@ class AuthController extends Controller
         return view('login');
     }
 
+    //sign up
+
     public function store(Request $request) {
         $validate = $request->validate([
             'name' => 'required|string|max:255',
@@ -27,6 +29,7 @@ class AuthController extends Controller
             'role' => 'required|in:admin,instructor,student',
 
         ]);
+
 
           $user =  User::create([
             'name' => $validate['name'],
@@ -40,24 +43,32 @@ class AuthController extends Controller
         
      } 
 
-       public function signIn(Request $request) {
-         $signIn = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
-        ]);
+     //login
+     public function signIn(Request $request)
+        {
+            $signIn = $request->validate([
+                'email' => 'required|email',
+                'password' => 'required',
+            ]);
 
+            if (Auth::attempt($signIn)) {
+                $request->session()->regenerate();
 
-        if(Auth::attempt($signIn)) {
-            $request->session()->regenerate();
+                return match (Auth::user()->role) {
+                    'admin' => redirect()->route('dashboard'),
+                    'instructor' => redirect()->route('teacher-dashboard'),
+                    'student' => redirect('/student-dashboard'),
+                    default => redirect('/login'),
+                };
+            }
 
-            return match(Auth::user()->role) {
-               'admin' => redirect()->route('dashboard'),
-               'instructor' => redirect()->route('teacher-dashboard'),
-               'student' => redirect()->route('students'),
-
-            };
+            // Outside the if block: runs when Auth::attempt() fails
+            return back()->withErrors([
+                'email' => 'Incorrect email or password.',
+            ])->onlyInput('email');
         }
-       }
+
+    
 
        //logout
         public function logout(Request $request) {
