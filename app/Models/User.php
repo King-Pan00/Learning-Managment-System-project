@@ -30,6 +30,15 @@ class User extends Authenticatable
         ];
     }
 
+    public function instructorCourses() {
+        return $this->hasMany(InstructorCourses::class, 'instructor_id');
+
+    }
+
+    public function enrollments() {
+        return $this->hasMany(Erollments::class, 'student_id');
+    }
+
     protected $fillable = [
         'name',
         'email',

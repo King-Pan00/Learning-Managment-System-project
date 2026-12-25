@@ -39,35 +39,43 @@
         <ul class="menu w-full gap-1">
 
             <li>
-                <a href="{{ route('dashboard') }}" @class(['bg-black text-white' => request()->routeIs('dashboard*')])>
-                    Teacher dashboard
+                <a href="{{ route('teacher-dashboard') }}" @class(['bg-black text-white' => request()->routeIs('teacher-dashboard*')])>
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="3.5" y="3.5" width="7" height="9" rx="1.5" />
+                      <rect x="13.5" y="3.5" width="7" height="5" rx="1.5" />
+                      <rect x="13.5" y="11.5" width="7" height="9" rx="1.5" />
+                      <rect x="3.5" y="15.5" width="7" height="5" rx="1.5" />
+                    </svg>
+
+                     <span>Dashboard</span>
                 </a>
             </li>
 
-           <li>
-              <a href="{{ route('students') }}" @class(['bg-black text-white' => request()->routeIs('students*')])>
-                Students list
-               </a>
+                        <li>
+                <a href="{{ route('teacher-course') }}">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 6.5C10.4 5.2 8.2 4.5 6 4.5H3v14h3c2.2 0 4.4.7 6 2 1.6-1.3 3.8-2 6-2h3v-14h-3c-2.2 0-4.4.7-6 2Z" />
+                    <path d="M12 6.5v14" />
+                  </svg>
+
+                  <span>
+                     <span>Course</span>
+                  </span>
+                </a>
             </li>
 
-            <li>
-                <a href="{{ route('instructors') }}" @class(['bg-black text-white' => request()->routeIs('instructors*')])">Instructors</a>
-            </li>
+            
 
             <li>
-                <a href="#">Courses</a>
-            </li>
-
-            <li>
-                <a href="#">Lessons</a>
-            </li>
-
-            <li>
-                <a href="#">Enrollments</a>
-            </li>
-
-            <li>
-                <a href="{{ route('register.store')}}" @class(['bg-black text-white' => request()->routeIs('register')])>Register</a>
+                <a href="{{ route('teacher-progress')}}" >
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 19.5h18" />
+                    <rect x="5" y="12" width="3" height="5" rx="1" />
+                    <rect x="10.5" y="8.5" width="3" height="8.5" rx="1" />
+                    <rect x="16" y="4.5" width="3" height="12.5" rx="1" />
+                  </svg>
+                   <span>Progress</span>
+                </a>
             </li>
 
         </ul>
@@ -129,8 +137,14 @@
                <form action="{{ route('logout') }}" method="POST">
                     @csrf
 
-                    <button type="submit">
-                        Logout
+                    <button type="submit" class="flex gap-1">
+                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5v-13A1.5 1.5 0 0 1 5.5 4H9" />
+                            <path d="M16 16.5 20.5 12 16 7.5" />
+                            <path d="M20.5 12H9.5" />
+                          </svg>
+
+                       <span>Logout</span>
                     </button>
                 </form>
             </li>
@@ -139,6 +153,10 @@
       </div>
 </aside>
 
+  </div>
+
+    <div>
+     <h1 class="ml-70">hello world</h1>
   </div>
     
 

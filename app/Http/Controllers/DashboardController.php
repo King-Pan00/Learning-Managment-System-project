@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Course; 
 use App\Models\User;
+use App\Models\Section;
 
 class DashboardController extends Controller
 {
@@ -40,9 +42,20 @@ class DashboardController extends Controller
         return view('register');
     }
 
-    public function course() {
-        return view('course');
-    }
+public function course()
+{
+    $courses = Course::latest()->get();
+    $courseCount = Course::count();
+
+    return view('course', compact('courses', 'courseCount'));
+}
+
    
+    public function enrollment() {
+        return view('enrollment');
+    }
  
+    // public function createcourse() {
+    //     return viewz('create-course');
+    // }
 }
