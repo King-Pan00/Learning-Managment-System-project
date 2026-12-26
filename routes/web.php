@@ -33,6 +33,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/courses/{course}', [CourseController::class, 'show'])->name('course-show');
     Route::post('/courses/{course}/section', [CourseController::class, 'storeSection'])->name('create-section');
+    Route::get('/sections/{section}/lessons/show', [CourseController::class, 'lessonShow'])->name('lesson-show');
+    Route::post('/sections/{section}/lesson/create', [CourseController::class, 'storeLesson'])->name('create-lesson');
+    
 
     Route::get('/dashboard/enrollment', [DashboardController::class, 'enrollment'])->name('enrollment');
 

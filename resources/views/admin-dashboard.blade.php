@@ -45,7 +45,7 @@
               <div class="card-body gap-0">
                 <p class="text-sm text-base-content/60">Courses</p>
                 <div class="mt-2 flex items-end justify-between">
-                  <p class="text-3xl font-semibold">200</p>
+                  <p class="text-3xl font-semibold"></p>
                   <span class="badge badge-soft badge-success badge-sm">+16%</span>
                 </div>
               </div>
